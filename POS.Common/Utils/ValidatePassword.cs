@@ -33,7 +33,7 @@ namespace POS.Utilities
         {
             if (value.Length < 8)
                 throw new ArgumentOutOfRangeException("Password duhet te kete te pakten 8 karaktere!");
-            string alphabet = "ABCDE....Z";
+            string alphabet = "ABCDEFGHIJKLMNOPQRSTUVXYZW";
             bool contains = false;
             foreach (var ch in value)
             {

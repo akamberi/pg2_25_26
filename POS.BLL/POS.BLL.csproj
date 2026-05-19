@@ -8,6 +8,7 @@
 
   <ItemGroup>
     <ProjectReference Include="..\POS.Common\POS.Common.csproj" />
+    <ProjectReference Include="..\POS.DAL\POS.DAL.csproj" />
   </ItemGroup>
 
 </Project>

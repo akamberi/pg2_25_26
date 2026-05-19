@@ -29,6 +29,9 @@
         private void InitializeComponent()
         {
             dgUsers = new DataGridView();
+            btnRefresh = new Button();
+            btnAddNewUser = new Button();
+            btnEdit = new Button();
             ((System.ComponentModel.ISupportInitialize)dgUsers).BeginInit();
             SuspendLayout();
             // 
@@ -40,12 +43,47 @@
             dgUsers.RowHeadersWidth = 51;
             dgUsers.Size = new Size(776, 373);
             dgUsers.TabIndex = 0;
+            dgUsers.SelectionChanged += dgUsers_SelectionChanged;
+            // 
+            // btnRefresh
+            // 
+            btnRefresh.Location = new Point(12, 12);
+            btnRefresh.Name = "btnRefresh";
+            btnRefresh.Size = new Size(94, 47);
+            btnRefresh.TabIndex = 1;
+            btnRefresh.Text = "Refresh";
+            btnRefresh.UseVisualStyleBackColor = true;
+            btnRefresh.Click += btnRefresh_Click;
+            // 
+            // btnAddNewUser
+            // 
+            btnAddNewUser.Location = new Point(112, 12);
+            btnAddNewUser.Name = "btnAddNewUser";
+            btnAddNewUser.Size = new Size(94, 47);
+            btnAddNewUser.TabIndex = 2;
+            btnAddNewUser.Text = "Shto";
+            btnAddNewUser.UseVisualStyleBackColor = true;
+            btnAddNewUser.Click += btnAddNewUser_Click;
+            // 
+            // btnEdit
+            // 
+            btnEdit.Enabled = false;
+            btnEdit.Location = new Point(212, 12);
+            btnEdit.Name = "btnEdit";
+            btnEdit.Size = new Size(94, 47);
+            btnEdit.TabIndex = 3;
+            btnEdit.Text = "Modifiko";
+            btnEdit.UseVisualStyleBackColor = true;
+            btnEdit.Click += btnEdit_Click;
             // 
             // FrmUsers
             // 
             AutoScaleDimensions = new SizeF(8F, 20F);
             AutoScaleMode = AutoScaleMode.Font;
             ClientSize = new Size(800, 450);
+            Controls.Add(btnEdit);
+            Controls.Add(btnAddNewUser);
+            Controls.Add(btnRefresh);
             Controls.Add(dgUsers);
             Name = "FrmUsers";
             Text = "FrmUsers";
@@ -57,5 +95,8 @@
         #endregion
 
         private DataGridView dgUsers;
+        private Button btnRefresh;
+        private Button btnAddNewUser;
+        private Button btnEdit;
     }
 }

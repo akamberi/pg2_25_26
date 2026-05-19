@@ -5,15 +5,41 @@ namespace POS.BLL
 {
     public class ServiceContainer
     {
+        private readonly DAL.POSDbContext _dbContext;
+        public ServiceContainer(DAL.POSDbContext dbContext)
+        {
+            this._dbContext = dbContext;
+        }
+
         private IUserManager _userManager;
         public IUserManager UserManager
         {
             get
             {
-                _userManager ??= new UserManager();
+                _userManager ??= new UserManager(_dbContext);
                 //if (_userManager == null)
                 //    _userManager = new UserManager();
                 return _userManager;
+            }
+        }
+
+        private IProductManager _productManager;
+        public IProductManager ProductManager
+        {
+            get
+            {
+                _productManager ??= new ProductManager(_dbContext);
+                return _productManager;
+            }
+        }
+
+        private IClientManager _clientManager;
+        public IClientManager ClientManager
+        {
+            get
+            {
+                _clientManager ??= new ClientManager(_dbContext);
+                return _clientManager;
             }
         }
     }
