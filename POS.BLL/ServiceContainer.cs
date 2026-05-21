@@ -42,5 +42,15 @@ namespace POS.BLL
                 return _clientManager;
             }
         }
+
+        private IVendorManager _vendorManager;
+        public IVendorManager VendorManager
+        {
+            get
+            {
+                _vendorManager ??= new VendorManager(_dbContext);
+                return _vendorManager;
+            }
+        }
     }
 }

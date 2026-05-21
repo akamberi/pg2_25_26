@@ -28,5 +28,6 @@ namespace POS.DAL
         public DbSet<User> Users { get; set; }
         public DbSet<Product> Products { get; set; }
         public DbSet<Client> Clients { get; set; }
+        public DbSet<Vendor> Vendors { get; set; }
     }
 }
