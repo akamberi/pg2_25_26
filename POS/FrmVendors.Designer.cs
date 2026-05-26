@@ -32,6 +32,7 @@
             btnEdit = new Button();
             btnAdd = new Button();
             dgVendors = new DataGridView();
+            printDocument1 = new System.Drawing.Printing.PrintDocument();
             ((System.ComponentModel.ISupportInitialize)dgVendors).BeginInit();
             SuspendLayout();
             // 
@@ -96,5 +97,6 @@
         private Button btnEdit;
         private Button btnAdd;
         private DataGridView dgVendors;
+        private System.Drawing.Printing.PrintDocument printDocument1;
     }
 }
