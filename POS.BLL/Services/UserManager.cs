@@ -69,5 +69,26 @@ namespace POS.BLL.Services
             dbUser.FullName = name;
             _dbContext.SaveChanges();
         }
+
+        //public static string GetHashSha1(string message)
+        //{
+        //    using var sha1 = System.Security.Cryptography.SHA1.Create();
+        //    var hashBytes = sha1.ComputeHash(System.Text.Encoding.UTF8.GetBytes(message));
+        //    return Convert.ToBase64String(hashBytes);
+        //}
+
+        public Person Login(string email, string password)
+        {
+            var dbUser = _dbContext.Users.FirstOrDefault(x => x.Email == email && 
+                                                              x.Password == password);
+            if (dbUser == null)
+                throw new Exception("Invalid credentials!");
+            return new Person
+            {
+                Id = dbUser.Id,
+                Email = dbUser.Email,
+                Role = dbUser.Type
+            };
+        }
     }
 }

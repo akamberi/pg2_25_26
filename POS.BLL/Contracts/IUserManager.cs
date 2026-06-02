@@ -8,5 +8,6 @@ namespace POS.BLL.Contracts
         List<Person> GetAll();
         Person GetById(int userId);
         void SignUp(string email, string password);
+        Person Login(string email, string password);
     }
 }

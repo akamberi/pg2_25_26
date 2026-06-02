@@ -1,9 +1,11 @@
 using POS.BLL;
+using POS.Models;
 
 namespace POS
 {
     internal static class Program
     {
+        public static AuthorizedUser AuthorizedUser { get; set; }
         public static ServiceContainer Services { get; } = new ServiceContainer(new DAL.POSDbContext());
         /// <summary>
         ///  The main entry point for the application.

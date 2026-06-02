@@ -1,10 +1,13 @@
-﻿using POS.Utilities;
+﻿using POS.DAL.Entities;
+using POS.Enums;
+using POS.Utilities;
 
 namespace POS.BLL.Entities
 {
     public class Person
     {
         public int Id { get; set; }
+        public UserType Role { get; set; }
         public string Name { get; set; }
         public string Surname { get; set; }
         private string _email, _password;
