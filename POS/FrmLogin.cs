@@ -30,15 +30,17 @@ namespace POS
                     Role = authorizedUser.Role,
                     Username = authorizedUser.Email
                 };
-                if(Program.AuthorizedUser.Role == DAL.Entities.UserType.ADMIN)
-                {
-                    var frmProducts = new FrmProducts();
-                    frmProducts.Show();
-                }
-                else
-                {
+                var frmAddPurchase = new FrmAddPurchase();
+                frmAddPurchase.Show();
+                //if(Program.AuthorizedUser.Role == DAL.Entities.UserType.ADMIN)
+                //{
+                //    var frmProducts = new FrmProducts();
+                //    frmProducts.Show();
+                //}
+                //else
+                //{
 
-                }
+                //}
             }
             catch (Exception ex)
             {

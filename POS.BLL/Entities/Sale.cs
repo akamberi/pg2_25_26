@@ -26,5 +26,6 @@
         public Person User { get; set; }
         public ClientBLL Client { get; set; }
         public List<SaleItemBLL> Items { get; set; }
+        public decimal TotalAmount => Items?.Sum(x => x.Total) ?? 0;
     }
 }

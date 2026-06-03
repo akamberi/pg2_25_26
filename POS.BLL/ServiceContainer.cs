@@ -52,5 +52,26 @@ namespace POS.BLL
                 return _vendorManager;
             }
         }
+
+        private ISaleService _saleService;
+        public ISaleService SaleService
+        {
+            get
+            {
+                _saleService ??= new SaleService(_dbContext);
+                return _saleService;
+            }
+        }
+
+        private IPurchasesManager _purchasesManager;
+        public IPurchasesManager PurchasesManager
+        {
+            get
+            {
+                _purchasesManager ??= new PurchasesManager(_dbContext);
+                return _purchasesManager;
+
+            }
+        }
     }
 }

@@ -1,10 +1,11 @@
-﻿using POS.BLL.Entities;
+﻿using POS.BLL.Contracts;
+using POS.BLL.Entities;
 using POS.DAL;
 
 namespace POS.BLL.Services
 {
 
-    internal class PurchasesManager
+    internal class PurchasesManager : IPurchasesManager
     {
         private readonly POSDbContext _dbContext;
         public PurchasesManager(POSDbContext dbContext)

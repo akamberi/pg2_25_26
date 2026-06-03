@@ -1,4 +1,5 @@
-﻿using POS.BLL.Entities;
+﻿using POS.BLL.Contracts;
+using POS.BLL.Entities;
 using POS.DAL;
 using System;
 using System.Collections.Generic;
@@ -8,9 +9,13 @@ using System.Threading.Tasks;
 
 namespace POS.BLL.Services
 {
-    internal class SaleService
+    internal class SaleService : ISaleService
     {
         private readonly POSDbContext _dbContext;
+        public SaleService(POSDbContext dbContext)
+        {
+            _dbContext = dbContext;
+        }
         public void AddSale(SaleBLL entity)
         {
             //validimet

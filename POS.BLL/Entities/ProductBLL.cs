@@ -5,7 +5,7 @@
         private string _name;
         private decimal _price;
 
-        public int Id { get; internal set; }
+        public int Id { get;  set; }
         public string Name
         {
             get => _name;
